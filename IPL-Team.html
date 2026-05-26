@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CSK Official | IPL Fan Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--yellow:#facc15;
+--dark:#020617;
+--light:#0f172a;
+--white:#ffffff;
+--text:#cbd5e1;
+--border:rgba(255,255,255,0.08);
+}
+
+body{
+background:#020617;
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:#facc15;
+filter:blur(180px);
+top:-200px;
+left:-200px;
+opacity:0.18;
+z-index:-1;
+animation:move1 12s infinite alternate;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#2563eb;
+filter:blur(180px);
+bottom:-200px;
+right:-200px;
+opacity:0.18;
+z-index:-1;
+animation:move2 12s infinite alternate;
+}
+
+@keyframes move1{
+100%{
+transform:translate(120px,120px);
+}
+}
+
+@keyframes move2{
+100%{
+transform:translate(-120px,-120px);
+}
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(14px);
+padding:18px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:var(--yellow);
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo img{
+width:45px;
+}
+
+nav{
+display:flex;
+gap:28px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-6px;
+width:0%;
+height:2px;
+background:var(--yellow);
+transition:0.4s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+nav a:hover{
+color:var(--yellow);
+}
+
+.menu-btn{
+display:none;
+font-size:28px;
+color:white;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.8)),
+url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+
+padding:140px 60px 80px;
+}
+
+.hero-content{
+max-width:760px;
+color:white;
+}
+
+.hero-logo{
+width:140px;
+margin-bottom:25px;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.1;
+margin-bottom:22px;
+}
+
+.hero h1 span{
+color:var(--yellow);
+}
+
+#typing{
+font-size:24px;
+color:#fde68a;
+margin-bottom:20px;
+min-height:40px;
+font-weight:600;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+color:#d8dfeb;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.hero-buttons button{
+padding:16px 30px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-weight:700;
+font-size:16px;
+transition:0.3s;
+}
+
+.hero-buttons button:hover{
+transform:translateY(-3px);
+}
+
+.primary-btn{
+background:var(--yellow);
+color:black;
+}
+
+.secondary-btn{
+background:transparent;
+border:2px solid white;
+color:white;
+}
+
+/* SOCIALS */
+
+.social-icons{
+margin-top:35px;
+display:flex;
+gap:18px;
+}
+
+.social-icons a{
+width:55px;
+height:55px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+background:rgba(255,255,255,0.08);
+color:white;
+font-size:1.2rem;
+transition:0.4s;
+text-decoration:none;
+}
+
+.social-icons a:hover{
+background:var(--yellow);
+color:black;
+transform:translateY(-6px);
+}
+
+/* SECTION */
+
+section{
+padding:90px 60px;
+}
+
+.section-title{
+text-align:center;
+font-size:48px;
+margin-bottom:20px;
+color:var(--yellow);
+}
+
+.section-subtitle{
+max-width:700px;
+margin:auto;
+text-align:center;
+line-height:1.9;
+color:var(--text);
+margin-bottom:60px;
+}
+
+/* STATS */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:24px;
+text-align:center;
+border:1px solid var(--border);
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 40px rgba(250,204,21,0.12);
+}
+
+.stat-card h2{
+font-size:48px;
+color:var(--yellow);
+margin-bottom:12px;
+}
+
+.stat-card p{
+font-weight:600;
+color:var(--text);
+}
+
+/* PLAYERS */
+
+.players-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.player-card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+border-radius:28px;
+overflow:hidden;
+border:1px solid var(--border);
+transition:0.35s;
+}
+
+.player-card:hover{
+transform:translateY(-10px);
+box-shadow:0 18px 40px rgba(250,204,21,0.12);
+}
+
+.player-card img{
+width:100%;
+height:320px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.player-card:hover img{
+transform:scale(1.05);
+}
+
+.player-info{
+padding:25px;
+}
+
+.role{
+display:inline-block;
+background:rgba(250,204,21,0.15);
+padding:6px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+margin-bottom:14px;
+color:var(--yellow);
+}
+
+.player-info h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.player-info p{
+line-height:1.8;
+color:var(--text);
+margin-bottom:20px;
+}
+
+.player-stats{
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.player-stats div{
+flex:1;
+text-align:center;
+background:rgba(255,255,255,0.04);
+padding:12px;
+border-radius:14px;
+}
+
+.player-stats h4{
+font-size:24px;
+color:var(--yellow);
+}
+
+/* MATCHES */
+
+.matches-table{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+border-radius:24px;
+overflow:hidden;
+border:1px solid var(--border);
+}
+
+.match-row{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+padding:24px 30px;
+border-bottom:1px solid rgba(255,255,255,0.06);
+align-items:center;
+}
+
+.match-row:last-child{
+border-bottom:none;
+}
+
+.live{
+color:#22c55e;
+font-weight:700;
+}
+
+/* NEWS */
+
+.news-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.news-card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+border-radius:24px;
+overflow:hidden;
+border:1px solid var(--border);
+transition:0.3s;
+}
+
+.news-card:hover{
+transform:translateY(-8px);
+}
+
+.news-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.news-content{
+padding:25px;
+}
+
+.news-content span{
+font-size:12px;
+font-weight:700;
+color:var(--yellow);
+}
+
+.news-content h3{
+margin:14px 0;
+font-size:24px;
+}
+
+.news-content p{
+line-height:1.8;
+color:var(--text);
+}
+
+/* FAN ZONE */
+
+.fan-zone{
+background:linear-gradient(135deg,#081c3a,#12396d);
+padding:70px;
+border-radius:30px;
+text-align:center;
+color:white;
+}
+
+.poll-box{
+margin-top:40px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:24px;
+max-width:700px;
+margin-inline:auto;
+color:white;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.poll-option{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.06);
+padding:16px 20px;
+border-radius:14px;
+margin-bottom:16px;
+}
+
+.poll-option button{
+padding:10px 18px;
+border:none;
+background:var(--yellow);
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+margin-top:50px;
+display:flex;
+justify-content:center;
+}
+
+.newsletter-box{
+display:flex;
+background:rgba(255,255,255,0.08);
+border-radius:60px;
+overflow:hidden;
+max-width:700px;
+width:100%;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.newsletter-box input{
+flex:1;
+padding:20px;
+border:none;
+outline:none;
+font-size:16px;
+background:transparent;
+color:white;
+}
+
+.newsletter-box input::placeholder{
+color:#cbd5e1;
+}
+
+.newsletter-box button{
+padding:0 35px;
+border:none;
+background:var(--yellow);
+font-weight:700;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#000814;
+padding:70px 60px 30px;
+color:white;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer-grid h3{
+margin-bottom:18px;
+color:var(--yellow);
+}
+
+.footer-grid p,
+.footer-grid li{
+line-height:2;
+list-style:none;
+color:#d8dfeb;
+}
+
+.socials{
+display:flex;
+gap:14px;
+margin-top:20px;
+}
+
+.socials i{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#16345f;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.socials i:hover{
+background:var(--yellow);
+color:black;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,0.1);
+padding-top:20px;
+text-align:center;
+color:#d0d8e5;
+}
+
+/* FADE ANIMATION */
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:992px){
+
+.hero h1{
+font-size:52px;
+}
+
+.match-row{
+grid-template-columns:1fr;
+gap:10px;
+text-align:center;
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+padding:18px 20px;
+}
+
+nav{
+display:none;
+flex-direction:column;
+position:absolute;
+top:80px;
+right:20px;
+background:#081c3a;
+padding:20px;
+border-radius:16px;
+gap:18px;
+}
+
+.menu-btn{
+display:block;
+}
+
+.hero{
+padding:140px 20px 80px;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+section{
+padding:80px 20px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.fan-zone{
+padding:40px 20px;
+}
+
+.newsletter-box{
+flex-direction:column;
+border-radius:20px;
+}
+
+.newsletter-box button{
+padding:18px;
+}
+
+footer{
+padding:60px 20px 30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<img src="https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"
+
+CSK Official
+
+</div>
+
+<nav id="navMenu">
+<a href="#home">Home</a>
+<a href="#players">Players</a>
+<a href="#matches">Matches</a>
+<a href="#news">News</a>
+<a href="#fans">Fan Zone</a>
+</nav>
+
+<div class="menu-btn" id="menuBtn">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<img
+src="https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"
+class="hero-logo">
+
+<h1>
+Whistle For
+<span>Chennai Super Kings</span>
+</h1>
+
+<p id="typing"></p>
+
+<p>
+Experience the ultimate Chennai Super Kings digital platform
+with live scoreboards, squad analytics, upcoming fixtures,
+player performance metrics, IPL records, and premium fan interaction.
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary-btn"
+onclick="scrollToSection('players')">
+Explore Team
+</button>
+
+<button class="secondary-btn"
+onclick="watchHighlights()">
+Watch Highlights
+</button>
+
+</div>
+
+<div class="social-icons">
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-facebook"></i></a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="fade">
+
+<h2 class="section-title">
+Team Achievements
+</h2>
+
+<p class="section-subtitle">
+Celebrating the glorious journey of Chennai Super Kings
+through championships, legendary moments, and unforgettable victories.
+</p>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h2>5</h2>
+<p>IPL Titles</p>
+</div>
+
+<div class="stat-card">
+<h2>10+</h2>
+<p>Final Appearances</p>
+</div>
+
+<div class="stat-card">
+<h2>250+</h2>
+<p>Matches Played</p>
+</div>
+
+<div class="stat-card">
+<h2>30M+</h2>
+<p>Fans Worldwide</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PLAYERS -->
+
+<section id="players" class="fade">
+
+<h2 class="section-title">
+Star Players
+</h2>
+
+<p class="section-subtitle">
+Meet the heroes of Chennai Super Kings who inspire millions
+with passion, consistency, and unforgettable performances.
+</p>
+
+<div class="players-grid">
+
+<div class="player-card">
+
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/57.png">
+
+<div class="player-info">
+
+<span class="role">Captain</span>
+
+<h3>MS Dhoni</h3>
+
+<p>
+Legendary finisher and captain who transformed CSK into one of
+the greatest franchises in IPL history.
+</p>
+
+<div class="player-stats">
+
+<div>
+<h4>5000+</h4>
+<p>Runs</p>
+</div>
+
+<div>
+<h4>250+</h4>
+<p>Matches</p>
+</div>
+
+<div>
+<h4>5</h4>
+<p>Trophies</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="player-card">
+
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/46.png">
+
+<div class="player-info">
+
+<span class="role">All Rounder</span>
+
+<h3>Ravindra Jadeja</h3>
+
+<p>
+World class all-rounder delivering exceptional performances
+with bat, ball, and fielding brilliance.
+</p>
+
+<div class="player-stats">
+
+<div>
+<h4>3000+</h4>
+<p>Runs</p>
+</div>
+
+<div>
+<h4>150+</h4>
+<p>Wickets</p>
+</div>
+
+<div>
+<h4>180+</h4>
+<p>Matches</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="player-card">
+
+<img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/102.png">
+
+<div class="player-info">
+
+<span class="role">Batsman</span>
+
+<h3>Ruturaj Gaikwad</h3>
+
+<p>
+Stylish opener and dependable batsman known for elegant
+stroke play and consistency.
+</p>
+
+<div class="player-stats">
+
+<div>
+<h4>2500+</h4>
+<p>Runs</p>
+</div>
+
+<div>
+<h4>140+</h4>
+<p>Strike Rate</p>
+</div>
+
+<div>
+<h4>50+</h4>
+<p>Matches</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MATCHES -->
+
+<section id="matches" class="fade">
+
+<h2 class="section-title">
+Latest Completed Matches
+</h2>
+
+<p class="section-subtitle">
+Stay updated with CSK's latest fixtures, venues,
+match timings, and live status.
+</p>
+
+<div class="matches-table">
+
+<div class="match-row">
+<h4>CSK vs LSG</h4>
+<p>Ahmedabad</p>
+<p>10 May 2026</p>
+<p class="live">Won by 5 Wickets</p>
+</div>
+
+<div class="match-row">
+<h4>CSK vs RCB</h4>
+<p>Bengaluru</p>
+<p>15 May 2026</p>
+<p class="live">Lost by 7 Wickets</p>
+</div>
+
+<div class="match-row">
+<h4>CSK vs SRH</h4>
+<p>Chepauk Stadium</p>
+<p>18 May 2026</p>
+<p class="live">Won by 5 Wickets</p>
+</div>
+
+<div class="match-row">
+<h4>CSK vs GT</h4>
+<p>Chennai</p>
+<p>21 May 2026</p>
+<p class="live">Won by 89 Runs</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWS -->
+
+<section id="news" class="fade">
+
+<h2 class="section-title">
+Latest News
+</h2>
+
+<p class="section-subtitle">
+Get instant updates on player announcements,
+match reports, and fan celebrations.
+</p>
+
+<div class="news-grid">
+
+<div class="news-card">
+
+<img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+
+<span>TEAM UPDATE</span>
+
+<h3>
+CSK Announces New Team Strategy
+</h3>
+
+<p>
+Management reveals exciting plans for the upcoming IPL season
+focused on youth and consistency.
+</p>
+
+</div>
+
+</div>
+
+<div class="news-card">
+
+<img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+
+<span>MATCH REPORT</span>
+
+<h3>
+Thrilling Victory At Chepauk
+</h3>
+
+<p>
+Fans witnessed another unforgettable finish as CSK secured
+a dramatic victory in front of a packed stadium.
+</p>
+
+</div>
+
+</div>
+
+<div class="news-card">
+
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+
+<span>FAN MOMENTS</span>
+
+<h3>
+Yellow Army Creates Stunning Atmosphere
+</h3>
+
+<p>
+Supporters across Chennai celebrated with incredible energy
+and passion during the latest home game.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAN ZONE -->
+
+<section id="fans" class="fade">
+
+<div class="fan-zone">
+
+<h2 class="section-title">
+Fan Engagement Zone
+</h2>
+
+<p class="section-subtitle" style="color:#dbe5f4;">
+Participate in fan polls and stay connected
+with the global Yellow Army community.
+</p>
+
+<div class="poll-box">
+
+<h3>
+Who Is Your Favorite CSK Player?
+</h3>
+
+<div class="poll-option">
+<span>MS Dhoni</span>
+<button onclick="vote('MS Dhoni')">Vote</button>
+</div>
+
+<div class="poll-option">
+<span>Ravindra Jadeja</span>
+<button onclick="vote('Ravindra Jadeja')">Vote</button>
+</div>
+
+<div class="poll-option">
+<span>Ruturaj Gaikwad</span>
+<button onclick="vote('Ruturaj Gaikwad')">Vote</button>
+</div>
+
+<div class="poll-option">
+<span>Other Players</span>
+<button onclick="vote('Other Players')">Vote</button>
+</div>
+
+</div>
+
+<div class="newsletter">
+
+<div class="newsletter-box">
+
+<input type="email"
+placeholder="Enter your email for updates">
+
+<button>
+Subscribe
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>About CSK Official</h3>
+
+<p>
+Professional IPL fan website project showcasing modern
+web design, premium UI/UX, animations,
+and advanced frontend development skills.
+</p>
+
+<div class="socials">
+<i class="fa-brands fa-facebook-f"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-x-twitter"></i>
+<i class="fa-brands fa-youtube"></i>
+</div>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<ul>
+<li>Home</li>
+<li>Players</li>
+<li>Matches</li>
+<li>News</li>
+<li>Fan Zone</li>
+</ul>
+
+</div>
+
+<div>
+
+<h3>Features</h3>
+
+<ul>
+<li>Responsive Design</li>
+<li>Fan Polls</li>
+<li>Live Updates</li>
+<li>Player Statistics</li>
+<li>Modern UI/UX</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 CSK Official | Designed for IPL Fan Experience
+</div>
+
+</footer>
+
+<script>
+
+/* TYPING EFFECT */
+
+const texts = [
+"Whistle Podu!",
+"Kings of IPL",
+"5-Time Champions",
+"Yellow Army Forever"
+];
+
+let speed = 100;
+let textIndex = 0;
+let charIndex = 0;
+
+const typingElement =
+document.getElementById("typing");
+
+function type(){
+
+if(charIndex < texts[textIndex].length){
+
+typingElement.innerHTML +=
+texts[textIndex].charAt(charIndex);
+
+charIndex++;
+
+setTimeout(type,speed);
+
+}
+
+else{
+
+setTimeout(erase,1500);
+
+}
+
+}
+
+function erase(){
+
+if(charIndex > 0){
+
+typingElement.innerHTML =
+texts[textIndex].substring(0,charIndex-1);
+
+charIndex--;
+
+setTimeout(erase,50);
+
+}
+
+else{
+
+textIndex++;
+
+if(textIndex >= texts.length)
+textIndex = 0;
+
+setTimeout(type,500);
+
+}
+
+}
+
+window.onload = type;
+
+/* EXPLORE TEAM BUTTON */
+
+function scrollToSection(sectionId){
+
+const section = document.getElementById(sectionId);
+
+if(section){
+
+section.scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+}
+
+/* WATCH HIGHLIGHTS BUTTON */
+
+function watchHighlights(){
+
+window.open(
+'https://www.youtube.com/results?search_query=CSK+IPL+highlights',
+'_blank'
+);
+
+}
+
+/* FAN POLL */
+
+function vote(player){
+
+alert(
+'Thank you for voting for ' + player + '!'
+);
+
+}
+
+/* MOBILE MENU */
+
+const menuBtn =
+document.getElementById('menuBtn');
+
+const navMenu =
+document.getElementById('navMenu');
+
+menuBtn.addEventListener('click', () => {
+
+if(navMenu.style.display === 'flex'){
+
+navMenu.style.display = 'none';
+
+}
+else{
+
+navMenu.style.display = 'flex';
+
+}
+
+});
+
+/* SCROLL REVEAL */
+
+const fadeElements =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+});
+
+fadeElements.forEach(el =>
+observer.observe(el));
+
+</script>
+
+</body>
+</html>
